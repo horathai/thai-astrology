@@ -1,0 +1,13 @@
+# horathai — 태국 점성술 탄생요일 테스트
+# https://horathai.github.io/thai-astrology/
+#
+# 참고: 검색엔진은 robots.txt 를 도메인 루트(https://horathai.github.io/robots.txt)
+#      에서만 읽습니다. github.io 프로젝트 경로(/thai-astrology/)에 둔 이 파일은
+#      크롤링 규칙에는 자동 적용되지 않을 수 있으니, sitemap.xml 주소는
+#      Google Search Console에 직접 제출하는 것이 확실합니다.
+#      (커스텀 도메인을 연결하면 도메인 루트의 /robots.txt 로 그대로 쓰입니다.)
+
+User-agent: *
+Allow: /
+
+Sitemap: https://horathai.github.io/thai-astrology/sitemap.xml

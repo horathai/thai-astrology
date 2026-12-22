@@ -1,0 +1,23 @@
+# ============================================================
+# ads.txt — horathai (https://horathai.github.io/thai-astrology/)
+# Google AdSense 판매자 식별 파일
+# ============================================================
+# [사용 전 필수 확인]
+# 1) 아래 '템플릿' 줄은 아직 주석(#) 상태입니다.
+#    Google AdSense 심사 승인 후 발급받는 실제 게시자 ID
+#    (pub- + 숫자 16자리)로 바꾸고 맨 앞의 '# '를 지우세요.
+# 2) 지금 적힌 pub-XXXXXXXXXXXXXXXX 는 실제 ID가 아닙니다.
+#    가짜 ID를 활성화한 채 배포하지 마세요.
+# 3) 게시자 ID 확인 위치: AdSense > 계정 > 계정 정보(또는 사이트 관리)
+#    예) google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0
+#
+# 템플릿 — 승인 후 이 줄의 주석을 풀고 pub-XXXXXXXXXXXXXXXX 를 실제 값으로 교체
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+#
+# 게시 위치:
+#   - 지금: https://horathai.github.io/thai-astrology/ads.txt
+#   - 커스텀 도메인 연결 후: https://<도메인>/ads.txt (도메인 루트)
+# 확인 방법:
+#   - AdSense > 사이트 > ads.txt 상태가 "승인됨"인지 확인
+#   - 브라우저에서 위 주소를 열어 내용이 보이는지 확인
+# ============================================================
