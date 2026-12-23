@@ -2713,5 +2713,17 @@ button{ -webkit-tap-highlight-color: transparent; }
   init();
 })();
 </script>
+
+<!-- 방문 집계: 가입·쿠키 없는 익명 카운터(Abacus). 실패해도 화면 동작에 영향 없음 -->
+<script>
+(function(){
+  try{
+    if (navigator.doNotTrack === "1") return;
+    if (location.protocol !== "https:" && location.protocol !== "http:") return;
+    if (!window.fetch) return;
+    fetch("https://abacus.jasoncameron.dev/hit/horathai-7f3a9c/site-pv", { method: "GET", mode: "cors", cache: "no-store", keepalive: true }).catch(function(){});
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
