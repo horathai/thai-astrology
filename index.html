@@ -709,6 +709,13 @@ button{ -webkit-tap-highlight-color: transparent; }
   display:inline-block; margin:9px 0 0; padding:3px 11px 4px; border-radius:999px;
   font-size:11.5px; font-weight:700; line-height:1.35; color:#fff7e4; background:#8a6216;
 }
+.nk-rule{
+  margin:8px 0 8px; padding:7px 10px; border-radius:10px;
+  font-size:12px; line-height:1.55; font-weight:600; color:#5a3d0a; word-break:keep-all;
+  background:rgba(216,180,92,.22); border:1px solid rgba(163,122,44,.5);
+}
+.nk-rule b{ font-weight:800; color:#3a2a08; }
+.nk-lanna{ margin:-3px 0 0; font-weight:600; color:#5a3d0a; }
 .ext-line{
   margin:8px 0 0; padding:10px 12px; border-radius:12px;
   background:rgba(163,122,44,.1); border:1px solid rgba(163,122,44,.3);
@@ -1489,7 +1496,10 @@ button{ -webkit-tap-highlight-color: transparent; }
   var YEAR_2027 = 2027;
   var PLANET_NUM = { sun:'๑', moon:'๒', mars:'๓', mercury:'๔', saturn:'๗', jupiter:'๕', rahu:'๘', venus:'๖' };
 
-  /* 태국 12지신(ปีนักษัตร): ((year - 4) % 12 + 12) % 12 — 1924·1984·1996 = 쥐띠(ชวด) */
+  /* 태국 12지신(ปีนักษัตร) — 태국 전통 새해 송크란(4월 13일) 기준.
+     1월 1일~4월 12일 출생은 송크란 전이라 전년도 띠로 계산: naksatYear = year - 1
+     ((naksatYear - 4) % 12 + 12) % 12 — 1924·1984·1996 = 쥐띠(ชวด)
+     12번째 띠는 태국 북부(란나) 전통을 따라 돼지(กุน) 대신 코끼리(ช้าง)로 표기해요. */
   var NAKSAT = [
     { id:'rat', ko:'쥐띠', thai:'ชวด', emoji:'🐭', element:'물(น้ำ)',
       trait:'무엇이든 먼저 알아채고 챙기는 재주가 있어요. 작은 것부터 차곡차곡 모아 실속을 내는 타입이에요.',
@@ -1517,7 +1527,7 @@ button{ -webkit-tap-highlight-color: transparent; }
       wealth:'인연과 평판을 통해 들어오는 돈이에요. 관계를 오래 챙길수록 커져요.',
       strength:'친화력 · 섬세함 · 미감',
       caution:'눈치 보느라 할 말을 삼키고, 분위기에 휩쓸려 지치기 쉬워요.',
-      best:['goat','pig'], clash:'rooster',
+      best:['goat','elephant'], clash:'rooster',
       mix:'{day}의 {kw} 기운에 토끼띠의 부드러운 눈치가 더해져, 사람 마음을 편하게 해 일이 따라오는 조합이에요.' },
     { id:'dragon', ko:'용띠', thai:'มะโรง', emoji:'🐲', element:'흙(ดิน)',
       trait:'스케일이 크고 야심이 있어요. 판을 새로 짜는 데 재주가 있어요.',
@@ -1531,7 +1541,7 @@ button{ -webkit-tap-highlight-color: transparent; }
       wealth:'조용히 모으고 깊게 굴리는 형. 남에게 다 말하지 않는 게 복을 지켜요.',
       strength:'통찰 · 집념 · 절제',
       caution:'의심이 커지고, 혼자 생각이 길어져 밤잠을 잃기 쉬워요.',
-      best:['ox','rooster'], clash:'pig',
+      best:['ox','rooster'], clash:'elephant',
       mix:'{day}의 {kw} 기운에 뱀띠의 깊은 통찰이 더해져, 겉은 조용해도 속으로 계산이 빠른 조합이에요.' },
     { id:'horse', ko:'말띠', thai:'มะเมีย', emoji:'🐴', element:'불(ไฟ)',
       trait:'앞으로 달리는 기세와 자유로움이 있어요. 발이 빠르고 정이 많아요.',
@@ -1545,7 +1555,7 @@ button{ -webkit-tap-highlight-color: transparent; }
       wealth:'손재주와 취향에서 돈이 나와요. 재주를 하나 골라 눈에 보이게 다듬으면 수익이 돼요.',
       strength:'감수성 · 손재주 · 협조',
       caution:'기분 기복과 의존, 결단을 남에게 미루기.',
-      best:['rabbit','pig'], clash:'ox',
+      best:['rabbit','elephant'], clash:'ox',
       mix:'{day}의 {kw} 기운에 염소띠의 섬세한 감각이 더해져, 작은 것을 예쁘게 다듬어 가치를 만드는 조합이에요.' },
     { id:'monkey', ko:'원숭이띠', thai:'วอก', emoji:'🐵', element:'쇠(ทอง)',
       trait:'재빠른 머리와 재주꾼 기질이 있어요. 새로운 것을 빨리 익혀요.',
@@ -1568,18 +1578,25 @@ button{ -webkit-tap-highlight-color: transparent; }
       caution:'정 때문에 손해를 떠안고, 의심이 생기면 마음이 닫히기 쉬워요.',
       best:['tiger','horse'], clash:'dragon',
       mix:'{day}의 {kw} 기운에 개띠의 의리가 더해져, 한번 믿은 사람에게 끝까지 신뢰를 주는 조합이에요.' },
-    { id:'pig', ko:'돼지띠', thai:'กุน', emoji:'🐷', element:'물(น้ำ)',
-      trait:'넉넉하고 낙천적이에요. 복을 불러오는 여유가 있어요.',
+    { id:'elephant', ko:'코끼리띠', thai:'กุน', emoji:'🐘', element:'물(น้ำ)',
+      lanna:'ปีกุน (북부 란나 전통 코끼리 · 한국 돼지띠)',
+      note:'태국 북부(란나) 전통에서는 12번째 띠를 돼지(กุน) 대신 코끼리(ช้าง)로 봐요.',
+      trait:'넉넉하고 낙천적이며, 기억력과 지혜가 좋아요. 복을 불러오는 여유가 있어요.',
       wealth:'들어오는 복이 넉넉하지만 나가는 데도 후해요. 먼저 떼어 두는 저축이 복을 지켜요.',
-      strength:'복덕 · 포용 · 여유',
+      strength:'복덕 · 포용 · 지혜',
       caution:'편한 것을 좇다 과식·과소비로 가고, 부탁을 거절하지 못해요.',
       best:['rabbit','goat'], clash:'snake',
-      mix:'{day}의 {kw} 기운에 돼지띠의 넉넉함이 더해져, 사람을 편하게 하고 복을 불러들이는 조합이에요.' }
+      mix:'{day}의 {kw} 기운에 코끼리띠의 넉넉함이 더해져, 사람을 편하게 하고 복을 불러들이는 조합이에요.' }
   ];
   var NAKSAT_BY_ID = {};
   NAKSAT.forEach(function(n){ NAKSAT_BY_ID[n.id] = n; });
-  function naksatOf(year){
-    var i = ((year - 4) % 12 + 12) % 12;
+  /* 태국 전통 송크란(4월 13일) 새해 기준 — 1월 1일~4월 12일생은 전년도 띠로 계산해요. */
+  function naksatYearOf(y, m, d){
+    return (m < 4 || (m === 4 && d < 13)) ? (y - 1) : y;
+  }
+  function naksatOf(y, m, d){
+    var ny = naksatYearOf(y, m, d);
+    var i = ((ny - 4) % 12 + 12) % 12;
     return NAKSAT[i];
   }
 
@@ -1742,7 +1759,7 @@ button{ -webkit-tap-highlight-color: transparent; }
 
   function buildTopBadgeHTML(key, dt){
     if(!dt) return '';
-    var d = DAYS[key], nk = naksatOf(dt.y), sg = signOf(dt.m, dt.d);
+    var d = DAYS[key], nk = naksatOf(dt.y, dt.m, dt.d), sg = signOf(dt.m, dt.d);
     return '<p class="zsum" aria-label="탄생 요약 배지">' +
       '<span>' + dayLabel(key) + '</span><i aria-hidden="true">·</i>' +
       '<span>' + nk.emoji + ' ' + nk.ko + '</span><i aria-hidden="true">·</i>' +
@@ -1752,15 +1769,23 @@ button{ -webkit-tap-highlight-color: transparent; }
 
   function buildNaksatHTML(key, dt){
     if(!dt) return '';
-    var nk = naksatOf(dt.y);
+    var ny = naksatYearOf(dt.y, dt.m, dt.d), prevYear = ny !== dt.y;
+    var nk = naksatOf(dt.y, dt.m, dt.d);
     var best = nk.best.map(function(id){ return NAKSAT_BY_ID[id].ko; }).join(' · ');
     var clash = NAKSAT_BY_ID[nk.clash].ko;
+    var rule = '<p class="nk-rule">🇹🇭 <b>태국 전통(송크란 4월 13일) 기준</b> · ' +
+      (prevYear
+        ? '1월 1일~4월 12일생은 태국 새해(송크란) 전이라 <b>전년도 띠(' + ny + '년 기준)</b>로 계산해요.'
+        : '4월 13일 태국 새해(송크란) 이후 출생이라 <b>' + ny + '년 띠</b>로 계산해요.') + '</p>';
     return '<section class="blk nk" id="naksatBlk" aria-labelledby="naksatTitle">' +
-      '<h3 id="naksatTitle">태국 12지신 띠 <small>ปีนักษัตร · ' + dt.y + '년생</small></h3>' +
+      '<h3 id="naksatTitle">태국 12지신 띠 <small>ปีนักษัตร · 태국 전통(송크란 4월 13일) 기준</small></h3>' +
+      rule +
       '<div class="ext-head">' +
         '<span class="ext-emoji" aria-hidden="true">' + nk.emoji + '</span>' +
-        '<div class="ext-name"><b>' + nk.ko + '</b><small>ปี' + nk.thai + ' · 상징 원소 ' + nk.element + '</small></div>' +
+        '<div class="ext-name"><b>' + nk.ko + '</b><small>' + (nk.lanna ? nk.lanna : 'ปี' + nk.thai) + ' · 상징 원소 ' + nk.element + '</small></div>' +
+        '<span class="ext-chip">태국 기준 ' + ny + '년생</span>' +
       '</div>' +
+      (nk.note ? '<p class="ext-note nk-lanna">' + nk.note + '</p>' : '') +
       '<p class="ext-combo">' + dayLabel(key) + ' × ' + nk.ko + '</p>' +
       '<p class="ext-line">' + mixLine(key, nk) + '</p>' +
       '<div class="ext-grid">' +
@@ -1826,18 +1851,20 @@ button{ -webkit-tap-highlight-color: transparent; }
 
   function buildCardNoteHTML(dt){
     if(!dt) return '';
-    return '<p class="card-note">※ 띠는 양력 출생 연도 기준이에요. 1~2월생은 음력 새해(설)와 4월 송크란(태국 새해) 경계에 따라 앞뒤 띠로 볼 수 있어요.</p>';
+    return '<p class="card-note">※ 띠는 태국 전통(송크란 4월 13일) 기준이에요. 1월 1일~4월 12일생은 태국 새해 전이라 전년도 띠로 계산하고, 태국 북부(란나) 전통에 따라 12번째 띠는 🐘 코끼리띠로 표기해요.</p>';
   }
 
   function extraCopyLines(key, dt){
     if(!dt) return [];
-    var nk = naksatOf(dt.y), sg = signOf(dt.m, dt.d), ty = taksaYearOf(key, dt);
+    var ny = naksatYearOf(dt.y, dt.m, dt.d), prevYear = ny !== dt.y;
+    var nk = naksatOf(dt.y, dt.m, dt.d), sg = signOf(dt.m, dt.d), ty = taksaYearOf(key, dt);
     var lead = TAKSA_YEAR[ty.lead], sri = TAKSA_YEAR[ty.sri], kala = TAKSA_YEAR[ty.kala];
     var best = nk.best.map(function(id){ return NAKSAT_BY_ID[id].ko; }).join(' · ');
     var clash = NAKSAT_BY_ID[nk.clash].ko;
     return [
       '',
-      '🐉 12지신 띠: ' + nk.emoji + ' ' + nk.ko + ' (ปี' + nk.thai + ' · 상징 원소 ' + nk.element + ')',
+      '🐉 12지신 띠: ' + nk.emoji + ' ' + nk.ko + ' (' + (nk.lanna ? nk.lanna : 'ปี' + nk.thai) + ' · 상징 원소 ' + nk.element + ')',
+      '   · 태국 전통(송크란 4월 13일) 기준 · 태국 기준 ' + ny + '년생' + (prevYear ? ' (1월 1일~4월 12일생이라 전년도 띠 적용)' : '') + (nk.note ? '\n   · ' + nk.note : ''),
       '   ' + mixLine(key, nk),
       '   기질: ' + nk.trait,
       '   재물 그릇: ' + nk.wealth,
